@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>CINDER</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="view" width="640" height="360" aria-label="Cinder game view"></canvas>
+
+      <div id="crosshair" aria-hidden="true"></div>
+
+      <header id="hud" hidden>
+        <div class="hud-block">
+          <span class="label">Health</span>
+          <strong id="health">100</strong>
+        </div>
+        <div class="hud-block">
+          <span class="label">Armor</span>
+          <strong id="armor">0</strong>
+        </div>
+        <div class="hud-face" id="face" aria-hidden="true"></div>
+        <div class="hud-block">
+          <span class="label">Ammo</span>
+          <strong id="ammo">50</strong>
+        </div>
+        <div class="hud-block">
+          <span class="label">Kills</span>
+          <strong id="kills">0</strong>
+        </div>
+      </header>
+
+      <div id="objective" hidden></div>
+      <div id="toast" hidden></div>
+      <canvas id="minimap" width="120" height="90" hidden></canvas>
+
+      <div id="touch" hidden>
+        <div id="stick" aria-label="Move stick">
+          <div id="knob"></div>
+        </div>
+        <button id="fire-btn" type="button">FIRE</button>
+        <button id="use-btn" type="button">USE</button>
+      </div>
+
+      <section id="overlay" class="panel">
+        <p class="kicker">Sector breach // 1993 protocol</p>
+        <h1>CINDER</h1>
+        <p class="lede">
+          The foundry went dark. Something is still walking the halls. Get the key, burn the hostiles, hit the exit.
+        </p>
+        <ul class="controls">
+          <li><kbd>WASD</kbd> move</li>
+          <li><kbd>Mouse</kbd> look</li>
+          <li><kbd>Click</kbd> fire</li>
+          <li><kbd>E</kbd> doors</li>
+          <li><kbd>Shift</kbd> run</li>
+          <li><kbd>Tab</kbd> map</li>
+        </ul>
+        <p id="best" class="best"></p>
+        <button id="start-btn" type="button">Enter the sector</button>
+        <p class="hint">Click locks the mouse. Esc pauses.</p>
+      </section>
+    </div>
+    <script type="module" src="js/game.js"></script>
+  </body>
+</html>
